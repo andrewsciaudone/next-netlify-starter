@@ -123,9 +123,7 @@ export default function CanYouWearASuitCasually() {
           <p>Private appointments are at your office, home or club, at a time that suits you.</p>
 
           <p className="post-cta">
-            {/* Goes to the email signup on the homepage; there is no booking page yet.
-                A plain <a> so the browser itself jumps to the card on load. */}
-            <a href="/#waitlist" className="button-link">Book a private appointment</a>
+            <a href="/book" className="button-link">Book a private appointment</a>
           </p>
         </article>
       </main>

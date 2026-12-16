@@ -251,6 +251,9 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="included-book">
+            <a href="/book" className="place">Request an appointment</a>
+          </p>
         </section>
 
         <section className="waitlist wrap" id="waitlist" aria-labelledby="waitlist-title">

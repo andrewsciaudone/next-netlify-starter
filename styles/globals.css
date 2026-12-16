@@ -321,3 +321,55 @@ button:disabled { opacity: 0.6; cursor: default; }
   .journal, .post { max-width: 43rem; padding-top: 4.5rem; padding-bottom: 6rem; }
   .post h1 { font-size: 3.25rem; }
 }
+
+/* Booking request (/book) */
+.masthead-back {
+  justify-self: end;
+  font-style: italic;
+  font-size: 1.0625rem;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.book-main { padding-top: 2.5rem; padding-bottom: 4.5rem; }
+.book-main .card { max-width: 40rem; margin: 0 auto; }
+.book-title {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+.book-main .body { max-width: 28rem; margin: 0.9rem auto 0; }
+.book-form { display: block; max-width: 30rem; margin: 2.25rem auto 0; }
+.question { margin-bottom: 1.75rem; }
+.q { font-size: 0.9375rem; color: var(--charcoal); margin-bottom: 0.65rem; }
+.optional { font-variant: normal; font-style: italic; letter-spacing: 0; font-size: 0.875rem; color: var(--muted); margin-left: 0.25rem; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.chip {
+  padding: 0.5rem 1rem;
+  font-variant: normal;
+  letter-spacing: 0;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+}
+.chip:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
+.chip.on, .chip.on:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.fields { display: grid; gap: 1.25rem; margin: 2.25rem 0 2rem; text-align: left; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; }
+.field label { font-variant: all-small-caps; letter-spacing: 0.14em; font-size: 0.9375rem; color: var(--charcoal); }
+.field input { flex: none; width: 100%; padding: 0.5rem 0; text-align: left; }
+.book-main .place { margin-top: 1.75rem; }
+
+@media (min-width: 640px) {
+  .fields { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+}
+@media (min-width: 900px) {
+  .book-main { padding-top: 4rem; }
+  .book-title { font-size: 2.75rem; }
+}
+.book-error { margin-top: 1rem; }
+.included-book { margin: 0; text-align: center; }
+.book-form button[type="submit"] { letter-spacing: 0.12em; white-space: nowrap; padding-inline: 1rem; }
