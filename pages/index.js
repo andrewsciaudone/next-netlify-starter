@@ -1,6 +1,8 @@
 import Head from 'next/head'
 import { useEffect, useRef, useState } from 'react'
 import { Lockup, Monogram, Wordmark } from '@components/Logos'
+import { Footer } from '@components/Chrome'
+import { track } from '@components/analytics'
 
 const INCLUDED = [
   {
@@ -9,6 +11,7 @@ const INCLUDED = [
       ['American Woolen', 'Worsteds and flannels woven in Connecticut'],
       ['Fox Brothers', 'English flannel from Somerset, since 1772'],
       ['Holland & Sherry', 'Savile Row cloth merchant, since 1836'],
+      ['Select Italian mills', 'An intentional selection of Italian milled cloth'],
     ],
   },
   {
@@ -29,35 +32,55 @@ const INCLUDED = [
   },
 ]
 
+const PRICING = [
+  { item: 'Two-Piece Suit', price: '$3,000' },
+  { item: 'Jacket', price: '$2,295' },
+  { item: 'Pants', price: '$885' },
+  { item: 'Overcoat', price: '$3,000' },
+]
+
+const TITLE = 'Custom Suits in Boston | Relaxed Made-to-Measure Tailoring'
+const DESCRIPTION =
+  'Custom suits and casual tailoring in Boston, made to measure in New York. Private appointments at your office, home or club. Suits from $3,000.'
+const SITE = 'https://www.finest-form.com'
+
 const STRUCTURED_DATA = [
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ClothingStore"],
+    "@id": `${SITE}/#business`,
     "name": "Finest Form",
     "legalName": "Finest Form LLC",
-    "url": "https://www.finest-form.com",
-    "logo": "https://www.finest-form.com/ff-icon-512.png",
+    "description": DESCRIPTION,
+    "url": SITE,
+    "logo": `${SITE}/ff-icon-512.png`,
+    "image": `${SITE}/og.png`,
     "email": "andrew@finest-form.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Boston",
       "addressRegion": "MA",
       "addressCountry": "US"
-    }
+    },
+    "areaServed": ["Boston", "Cambridge", "Greater Boston"],
+    "priceRange": "$885 - $3,000+",
+    "sameAs": ["https://www.instagram.com/finest_form/"],
+    "makesOffer": PRICING.map((p) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Product", "name": `Made-to-measure ${p.item.toLowerCase()}` },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": Number(p.price.replace(/[$,]/g, '')),
+        "priceCurrency": "USD"
+      }
+    }))
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Finest Form",
-    "url": "https://www.finest-form.com"
+    "url": SITE
   },
-]
-
-const PRICING = [
-  { item: 'Two-Piece Suit', price: '$3,000' },
-  { item: 'Jacket', price: '$2,295' },
-  { item: 'Pants', price: '$885' },
-  { item: 'Overcoat', price: '$3,000' },
 ]
 
 export default function Home() {
@@ -98,6 +121,26 @@ export default function Home() {
     return () => io.disconnect()
   }, [])
 
+  // Count each of these once per visit.
+  const startedRef = useRef(false)
+  function formStarted() {
+    if (startedRef.current) return
+    startedRef.current = true
+    track('contact_form_started', { form: 'waitlist' })
+  }
+
+  useEffect(() => {
+    const el = document.getElementById('pricing')
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      track('pricing_viewed')
+      io.disconnect()
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   async function submit(e) {
     e.preventDefault()
     setStatus('sending')
@@ -107,6 +150,7 @@ export default function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, company, elapsed: Date.now() - loadedAt.current }),
       })
+      if (res.ok) track('contact_form_submitted', { form: 'waitlist' })
       setStatus(res.ok ? 'done' : 'error')
     } catch {
       setStatus('error')
@@ -116,16 +160,22 @@ export default function Home() {
   return (
     <div className="site">
       <Head>
-        <title>Made-to-Measure Relaxed Tailoring in Boston</title>
-        <meta name="description" content="A considered approach to getting dressed. Relaxed tailoring, thoughtful proportions." />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#faf7f0" />
-        <meta property="og:title" content="Made-to-Measure Relaxed Tailoring in Boston" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${SITE}/`} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:site_name" content="Finest Form" />
-        <meta property="og:image" content="/og.png" />
-        <link rel="icon" href="/favicon.ico" sizes="48x48" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/ff-icon-192.png" />
-        <link rel="apple-touch-icon" href="/ff-apple-touch-icon.png" />
+        <meta property="og:image" content={`${SITE}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:image" content={`${SITE}/og.png`} />
         <link rel="canonical" href="https://www.finest-form.com/" />
         {/* Tells Google the site's name and logo for search results */}
         <script
@@ -182,6 +232,9 @@ export default function Home() {
 
         <section className="included wrap" id="included" aria-labelledby="included-title">
           <h2 className="section-title" id="included-title">Included in Every Garment</h2>
+          <p className="body intro">
+            Custom suits and relaxed, casual tailoring for Boston, Cambridge and Greater Boston, fitted by private appointment.
+          </p>
           <div className="columns">
             {INCLUDED.map((group, i) => (
               <div key={group.title} className="column">
@@ -191,7 +244,7 @@ export default function Home() {
                   {group.items.map(([name, detail]) => (
                     <li key={name}>
                       <span className="name">{name}</span>
-                      <span className="detail">{detail}</span>
+                      {detail && <span className="detail">{detail}</span>}
                     </li>
                   ))}
                 </ul>
@@ -231,6 +284,7 @@ export default function Home() {
                   required
                   autoComplete="email"
                   placeholder="Email address"
+                  onFocus={formStarted}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -246,13 +300,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Wordmark className="footer-word" />
-          <p className="small-caps">Boston · <a href="mailto:andrew@finest-form.com">andrew@finest-form.com</a></p>
-          <p className="small-caps legal">© {new Date().getFullYear()} Finest Form LLC</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
