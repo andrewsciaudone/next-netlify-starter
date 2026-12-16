@@ -29,6 +29,10 @@ export function Footer() {
           <Link href="/blog">
             <a>Journal</a>
           </Link>
+          {' · '}
+          <Link href="/book">
+            <a>Book an appointment</a>
+          </Link>
         </p>
         <p className="small-caps">Boston · <a href="mailto:andrew@finest-form.com">andrew@finest-form.com</a></p>
         <p className="small-caps legal">© {new Date().getFullYear()} Finest Form LLC</p>

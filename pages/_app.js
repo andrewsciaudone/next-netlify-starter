@@ -11,8 +11,8 @@ function Application({ Component, pageProps }) {
       const href = a.getAttribute('href') || ''
       if (href.startsWith('mailto:')) {
         track('email_click', { link_location: a.closest('footer') ? 'footer' : 'page' })
-      } else if (a.classList.contains('button-link')) {
-        track('book_fitting_click', { cta_location: 'journal_post' })
+      } else if (href === '/book') {
+        track('book_fitting_click', { cta_location: window.location.pathname })
       } else if (href === '#waitlist' || href === '/#waitlist') {
         track('join_click', { cta_text: a.textContent })
       }

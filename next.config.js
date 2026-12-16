@@ -7,7 +7,7 @@ const signup = (source) => ({ source, destination: '/#waitlist', permanent: true
 module.exports = {
   async redirects() {
     return [
-      signup('/contact'),
+      { source: '/contact', destination: '/book', permanent: true },
       signup('/waitlist'),
 
       home('/portfolio'),
