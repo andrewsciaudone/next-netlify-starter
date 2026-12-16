@@ -121,7 +121,7 @@ export default function Book() {
             <>
               <h1 className="book-title">Book an Appointment</h1>
               <p className="body">
-                Andrew comes to you. Tell us a little about what you’d like, and he’ll reply personally to set a time.
+                Andrew comes to you, and takes on a limited number of clients. Tell us a little about what you’d like, and he’ll be in touch.
               </p>
 
               <form className="book-form" onSubmit={submit} onFocus={formStarted} onClick={formStarted} noValidate>
