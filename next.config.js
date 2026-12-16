@@ -15,7 +15,6 @@ module.exports = {
       home('/fit'),
       home('/fit-assessment'),
       home('/boston'),
-      home('/custom-suits-boston'),
       home('/made-to-measure-boston'),
       home('/wedding-suits-boston'),
       home('/custom-tuxedos-boston'),
@@ -23,8 +22,8 @@ module.exports = {
 
       // Old Journal posts, listed one by one so new posts under /blog are
       // never caught.
+      { source: '/blog/custom-suits-boston', destination: '/custom-suits-boston', permanent: true },
       ...[
-        'custom-suits-boston',
         'made-to-measure-cut-for-how-you-live',
         'tailoring-built-around-your-day',
         'how-to-measure-yourself',

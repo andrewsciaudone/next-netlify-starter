@@ -11,4 +11,14 @@ export const CASUAL_SUIT = {
   published: '2026-12-15',
 }
 
-export const POSTS = [CASUAL_SUIT]
+export const CUSTOM_SUITS = {
+  path: '/custom-suits-boston',
+  heading: 'Custom Suits in Boston',
+  title: 'Custom Suits in Boston: Made to Measure, by Appointment',
+  description:
+    'Custom suits in Boston, made to measure and fitted by private appointment. Cloth, construction, what to expect and prices, with suits from $3,000.',
+  published: '2026-12-15',
+}
+
+// Newest first.
+export const POSTS = [CUSTOM_SUITS, CASUAL_SUIT]
