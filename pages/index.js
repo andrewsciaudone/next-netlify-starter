@@ -92,7 +92,7 @@ export default function Home() {
 
   // The header wordmark appears only once the big lockup has scrolled away,
   // so the name never shows twice on the same screen.
-  // "Join" and "Stay informed" scroll the signup card to the middle of the
+  // "Stay informed" scrolls the signup card to the middle of the
   // space below the sticky header, rather than tucking it under the header.
   const cardRef = useRef(null)
   function goToWaitlist(e) {
@@ -190,7 +190,7 @@ export default function Home() {
             <Monogram />
           </a>
           <Wordmark aria-hidden="true" className={`masthead-word${lockupGone ? ' shown' : ''}`} />
-          <a href="#waitlist" className="masthead-join" onClick={goToWaitlist}>Join</a>
+          <a href="/book" className="masthead-join primary">Book</a>
         </div>
       </header>
 
@@ -206,7 +206,10 @@ export default function Home() {
               Thoughtful proportions.<br />
               A wardrobe built around the way you live.
             </p>
-            <a href="#waitlist" className="place" onClick={goToWaitlist}>Stay informed</a>
+            <div className="actions">
+              <a href="/book" className="button-link">Book an appointment</a>
+              <a href="#waitlist" className="place" onClick={goToWaitlist}>Stay informed</a>
+            </div>
           </div>
         </section>
 
@@ -252,7 +255,7 @@ export default function Home() {
             ))}
           </div>
           <p className="included-book">
-            <a href="/book" className="place">Request an appointment</a>
+            <a href="/book" className="button-link">Book an appointment</a>
           </p>
         </section>
 
@@ -261,7 +264,7 @@ export default function Home() {
             <Monogram className="seal" />
             <h2 className="section-title" id="waitlist-title">The First Look</h2>
             <p className="body">
-              We’re refining our offering. Leave your email for the first look and upcoming appointment availability.
+              We keep a small client list and can’t accept every appointment request. Leave your email for the first look at new cloth and seasonal availability.
             </p>
 
             {status === 'done' ? (

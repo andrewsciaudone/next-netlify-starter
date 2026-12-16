@@ -14,7 +14,7 @@ export function Masthead() {
           </a>
         </Link>
         <Wordmark aria-hidden="true" className="masthead-word shown" />
-        <a href="/#waitlist" className="masthead-join">Join</a>
+        <a href="/book" className="masthead-join primary">Book</a>
       </div>
     </header>
   )

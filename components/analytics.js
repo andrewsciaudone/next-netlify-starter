@@ -4,7 +4,7 @@
 //   contact_form_started    first use of the signup or booking form
 //   contact_form_submitted  signup accepted: the one to mark as a key event
 //   pricing_viewed          pricing scrolled into view
-//   join_click              "Join" / "Stay informed"
+//   join_click              "Stay informed"
 //   book_fitting_click      any link to /book
 //   email_click             any mailto: link
 // Never pass an email address or other personal detail as a parameter.

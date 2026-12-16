@@ -373,3 +373,10 @@ button:disabled { opacity: 0.6; cursor: default; }
 .book-error { margin-top: 1rem; }
 .included-book { margin: 0; text-align: center; }
 .book-form button[type="submit"] { letter-spacing: 0.12em; white-space: nowrap; padding-inline: 1rem; }
+
+/* Booking is the main action: solid in the header and at the top of the page */
+.masthead-join.primary { background: var(--ink); color: var(--paper); }
+.masthead-join.primary:hover { background: var(--paper); color: var(--ink); }
+.actions { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 2rem; }
+.actions .place { margin-top: 0; }
+.included-book { margin-top: 2.5rem; }

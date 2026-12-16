@@ -13,8 +13,8 @@ const DESCRIPTION =
   'Request a private made-to-measure appointment in Boston, at your office, home or club. Andrew replies personally to set a time.'
 
 const KINDS = ['First appointment', 'Fitting', 'Not sure yet']
-const PLACES = ['Office', 'Home', 'Club']
-const TIMES = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Saturdays']
+const PLACES = ['Office', 'Home', 'Club', 'Neutral space in your area']
+const TIMES = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Weekends']
 
 function Chips({ options, value, onChange, multiple, label }) {
   return (
