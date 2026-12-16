@@ -2,6 +2,7 @@ import Head from 'next/head'
 import { useEffect, useRef, useState } from 'react'
 import { Lockup, Monogram, Wordmark } from '@components/Logos'
 import { Footer } from '@components/Chrome'
+import { PRICING } from '@components/pricing'
 import { track } from '@components/analytics'
 
 const INCLUDED = [
@@ -30,13 +31,6 @@ const INCLUDED = [
       ['Fittings until it’s right', 'Adjustments included, with a final fitting before delivery'],
     ],
   },
-]
-
-const PRICING = [
-  { item: 'Two-Piece Suit', price: '$3,000' },
-  { item: 'Jacket', price: '$2,295' },
-  { item: 'Pants', price: '$885' },
-  { item: 'Overcoat', price: '$3,000' },
 ]
 
 const TITLE = 'Custom Suits in Boston | Relaxed Made-to-Measure Tailoring'

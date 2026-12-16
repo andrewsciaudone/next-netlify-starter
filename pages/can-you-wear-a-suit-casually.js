@@ -1,71 +1,9 @@
-import Head from 'next/head'
-import { Footer, Masthead } from '@components/Chrome'
-import { Monogram } from '@components/Logos'
-import { CASUAL_SUIT as POST, SITE_URL } from '@components/posts'
-
-const URL = `${SITE_URL}${POST.path}`
-const IMAGE = `${SITE_URL}/og.png`
-
-const BREADCRUMBS = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Journal', item: `${SITE_URL}/blog` },
-    { '@type': 'ListItem', position: 2, name: POST.heading, item: URL },
-  ],
-}
-
-const ARTICLE = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  datePublished: POST.published,
-  dateModified: POST.published,
-  headline: POST.heading,
-  description: POST.description,
-  image: IMAGE,
-  mainEntityOfPage: URL,
-  author: { '@type': 'Person', name: 'Andrew' },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Finest Form',
-    url: SITE_URL,
-    address: { '@type': 'PostalAddress', addressLocality: 'Boston', addressRegion: 'MA', addressCountry: 'US' },
-    areaServed: 'Greater Boston',
-    logo: { '@type': 'ImageObject', url: `${SITE_URL}/ff-icon-512.png` },
-  },
-}
+import PostShell from '@components/PostShell'
+import { CASUAL_SUIT as POST } from '@components/posts'
 
 export default function CanYouWearASuitCasually() {
   return (
-    <div className="site">
-      <Head>
-        <title>{POST.title}</title>
-        <meta name="description" content={POST.description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#faf7f0" />
-        <link rel="canonical" href={URL} />
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="Finest Form" />
-        <meta property="og:title" content={POST.title} />
-        <meta property="og:description" content={POST.description} />
-        <meta property="og:url" content={URL} />
-        <meta property="og:image" content={IMAGE} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={POST.title} />
-        <meta name="twitter:description" content={POST.description} />
-        <meta name="twitter:image" content={IMAGE} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ARTICLE, BREADCRUMBS]) }} />
-      </Head>
-
-      <Masthead />
-
-      <main>
-        <article className="post wrap">
-          <Monogram className="ornament" />
-          <p className="crumb"><a href="/blog">Journal</a></p>
-          <h1>{POST.heading}</h1>
-          <p className="byline">By Andrew · Finest Form, Boston</p>
-
+    <PostShell post={POST}>
           <p>Yes, you can. A suit doesn't have to mean a boardroom, a wedding or a funeral. Some of the best-dressed men I know wear a suit on a Saturday with a knit polo and loafers, and they look more at ease than anyone in the room.</p>
           <p>The difference is that a casual suit is chosen, built and worn differently from the one you'd wear to a job interview. Here's how I think about it as a clothier in Boston.</p>
 
@@ -101,7 +39,7 @@ export default function CanYouWearASuitCasually() {
           <p>That's the real case for <a href="/#included">made-to-measure</a>. You get the softer cloth and lighter build of a casual suit, and it still fits you properly from the first day.</p>
 
           <h2>Custom and casual suits in Boston</h2>
-          <p>Finest Form is a made-to-measure clothier serving Greater Boston, whether that's Back Bay, the Financial District, the Seaport or across the river in Cambridge. We choose the cloth, cut and details together, from mills including Fox Brothers, American Woolen and Holland &amp; Sherry.</p>
+          <p>Finest Form is a <a href="/custom-suits-boston">made-to-measure clothier</a> serving Greater Boston, whether that's Back Bay, the Financial District, the Seaport or across the river in Cambridge. We choose the cloth, cut and details together, from mills including Fox Brothers, American Woolen and Holland &amp; Sherry.</p>
           <p>Each suit is cut and sewn by hand in a New York workroom with soft horsehair canvassing. Adjustments are included, with a final fitting before delivery, and your pattern is kept on file for the next one.</p>
 
           <h2>The short version</h2>
@@ -121,14 +59,6 @@ export default function CanYouWearASuitCasually() {
           <p>Yes. Finest Form makes suits to your measurements, and linen is the classic choice for a Boston summer.</p>
           <h3>Where do fittings take place?</h3>
           <p>Private appointments are at your office, home or club, at a time that suits you.</p>
-
-          <p className="post-cta">
-            <a href="/book" className="button-link">Book a private appointment</a>
-          </p>
-        </article>
-      </main>
-
-      <Footer />
-    </div>
+    </PostShell>
   )
 }
