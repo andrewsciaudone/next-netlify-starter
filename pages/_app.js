@@ -12,7 +12,7 @@ function Application({ Component, pageProps }) {
       if (href.startsWith('mailto:')) {
         track('email_click', { link_location: a.closest('footer') ? 'footer' : 'page' })
       } else if (href === '/book') {
-        track('book_fitting_click', { cta_location: window.location.pathname })
+        track('book_fitting_click', { cta_location: window.location.pathname, cta_text: a.textContent })
       } else if (href === '#waitlist' || href === '/#waitlist') {
         track('join_click', { cta_text: a.textContent })
       }

@@ -6,8 +6,8 @@ const TO = process.env.BOOKING_TO || 'andrew@finest-form.com'
 const FROM = process.env.BOOKING_FROM || 'Finest Form <bookings@finest-form.com>'
 
 const KINDS = ['First appointment', 'Fitting', 'Not sure yet']
-const PLACES = ['Office', 'Home', 'Club']
-const TIMES = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Saturdays']
+const PLACES = ['Office', 'Home', 'Club', 'Neutral space in your area']
+const TIMES = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Weekends']
 
 const clean = (v, max) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, max)
 const oneOf = (v, list) => (list.includes(v) ? v : '')
