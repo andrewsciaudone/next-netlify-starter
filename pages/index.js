@@ -33,7 +33,7 @@ const INCLUDED = [
   },
 ]
 
-const TITLE = 'Custom Suits in Boston | Relaxed Made-to-Measure Tailoring'
+const TITLE = 'Made-to-Measure Tailoring in Boston'
 const DESCRIPTION =
   'Custom suits and casual tailoring in Boston, made to measure in New York. Private appointments at your office, home or club. Suits from $3,000.'
 const SITE = 'https://www.finest-form.com'
