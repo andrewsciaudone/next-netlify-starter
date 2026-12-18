@@ -64,9 +64,25 @@ If you decline, you can search for a starting point instead.
 
 ```bash
 npm test            # unit tests (planDelay, Mapbox parsers, excuses, deep links)
+npm run test:live   # real Mapbox smoke test (see below; needs a token)
 npm run typecheck   # tsc --noEmit
 npm start           # expo start
 ```
+
+## Live Mapbox test
+
+`npm test` runs entirely offline against fake responses. To check the real APIs
+(Directions, category search for every stop type, destination autocomplete, Static
+Images, and two full `planDelay` runs), with your token in `.env` or the shell:
+
+```bash
+MAPBOX_LIVE=1 EXPO_PUBLIC_MAPBOX_TOKEN=pk.… npm run test:live
+# optional: LIVE_ORIGIN="lat,lng" LIVE_DEST="lat,lng" (default: downtown Boston → Quincy)
+```
+
+It prints per-category hit counts, whether search-along-route or the proximity fallback
+answered, and the stops it picked. It uses `jest.live.config.js` (plain Node `fetch`).
+`npm run test:live` doesn't load `.env` by itself, so export the variable or prefix it as above.
 
 ## Project layout
 

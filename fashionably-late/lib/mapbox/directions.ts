@@ -71,6 +71,9 @@ export function createMapboxDirections(
   return async (coords) => {
     const res = await fetchFn(directionsUrl(token, coords, profile));
     const json = (await res.json()) as MbDirectionsResponse;
+    if (!res.ok) {
+      throw new Error(`Directions failed: HTTP ${res.status}${json.message ? ` – ${json.message}` : ''}`);
+    }
     return parseDirectionsResponse(json);
   };
 }
