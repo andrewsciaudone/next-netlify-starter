@@ -372,6 +372,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 .book-error { margin-top: 1rem; }
 .included-book { margin: 0; text-align: center; }
+.included-more { margin: 0; text-align: center; }
 .book-form button[type="submit"] { letter-spacing: 0.12em; white-space: nowrap; padding-inline: 1rem; }
 
 /* Booking is the main action: solid in the header and at the top of the page */

@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Lockup, Monogram, Wordmark } from '@components/Logos'
 import { Footer } from '@components/Chrome'
@@ -33,7 +34,7 @@ const INCLUDED = [
   },
 ]
 
-const TITLE = 'Made-to-Measure Tailoring in Boston'
+const TITLE = 'Finest Form | Made-to-Measure Suits in Boston'
 const DESCRIPTION =
   'Custom suits and casual tailoring in Boston, made to measure in New York. Private appointments at your office, home or club. Suits from $3,000.'
 const SITE = 'https://www.finest-form.com'
@@ -248,6 +249,11 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="included-more">
+            <Link href="/custom-suits-boston">
+              <a className="place">How a custom suit in Boston is made, and what it costs</a>
+            </Link>
+          </p>
           <p className="included-book">
             <a href="/book" className="button-link">Book an appointment</a>
           </p>

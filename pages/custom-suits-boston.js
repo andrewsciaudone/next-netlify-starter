@@ -12,7 +12,7 @@ export default function CustomSuitsBoston() {
       <p>It isn't the same as full bespoke, which drafts a pattern from nothing and takes more fittings. I'd rather say that plainly.</p>
 
       <h2>Where we meet</h2>
-      <p>There's no shop to visit. I come to your office, your home or your club, or we meet in a neutral space in your area. Weekdays and weekends both work. I see clients across Greater Boston, including Back Bay, the Financial District, the Seaport and Cambridge.</p>
+      <p>There's no shop to visit. I come to your office, your home or your club, or we meet in a neutral space in your area. Weekdays and weekends both work. I see clients across Greater Boston, including Back Bay, the Financial District, the Seaport and Cambridge. More on <a href="/tailor-who-comes-to-you-boston">how it works when a tailor comes to you</a>.</p>
 
       <h2>Choosing the cloth</h2>
       <p>Cloth decides how a suit looks, how it wears and when you'll reach for it. I work from a short list of mills:</p>
