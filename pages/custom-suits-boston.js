@@ -1,7 +1,7 @@
 import PostShell from '@components/PostShell'
 import { CUSTOM_SUITS as POST } from '@components/posts'
 import { PRICING } from '@components/pricing'
-import PostPhoto from '@components/PostPhoto'
+import PostPhoto, { PostPhotoPair } from '@components/PostPhoto'
 
 export default function CustomSuitsBoston() {
   return (
@@ -63,6 +63,22 @@ export default function CustomSuitsBoston() {
 
       <h2>For work and for weekends</h2>
       <p>For the office, we keep it clean and quiet. For a suit you can wear casually, we soften the shoulder, choose a cloth with some texture and make it to be worn apart. I wrote more about that in <a href="/can-you-wear-a-suit-casually">Can you wear a suit casually?</a></p>
+      <PostPhotoPair
+        photos={[
+          {
+            name: 'chalkstripe-suit',
+            width: 560,
+            height: 1400,
+            alt: 'A navy chalk-stripe double-breasted suit worn as a suit, with a white shirt and dark boots.',
+          },
+          {
+            name: 'chalkstripe-jeans',
+            width: 560,
+            height: 1400,
+            alt: 'The same chalk-stripe jacket worn open over light-wash jeans, with tassel loafers and a cap.',
+          },
+        ]}
+      />
 
       <h2>Common questions</h2>
       <h3>Is there a Finest Form store in Boston?</h3>
