@@ -1,12 +1,12 @@
 import PostShell from '@components/PostShell'
-import { TAILOR_COMES_TO_YOU as POST } from '@components/posts'
+import { SUITS_COME_TO_YOU as POST } from '@components/posts'
 import { PRICING } from '@components/pricing'
 
 const price = Object.fromEntries(PRICING.map((p) => [p.item, p.price]))
 // One string, so the sentence reaches the HTML whole.
 const COST = `A two-piece suit starts at ${price['Two-Piece Suit']}, a jacket at ${price.Jacket}, pants at ${price.Pants} and an overcoat at ${price.Overcoat}.`
 
-export default function TailorComesToYouBoston() {
+export default function CustomSuitsComeToYouBoston() {
   return (
     <PostShell post={POST}>
       <p>I don't have a shop. I come to your office, your home or your club, and we do everything there: cloth, measurements, details and fittings. If none of those suit, we can meet in a neutral space near you.</p>
