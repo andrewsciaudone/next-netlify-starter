@@ -27,7 +27,7 @@ export default function CustomSuitsBoston() {
         name="flannel"
         width={960}
         height={1280}
-        alt="Close-up of a dark brown wool flannel jacket with peak lapels, patch pockets and a 'Handmade in the USA' label."
+        alt="Close-up of a dark brown wool flannel jacket with notch lapels, patch pockets and a 'Handmade in the USA' label."
       />
       <p>For a first custom suit, navy or mid grey is the safest choice. Either one goes to work, to a wedding and out to dinner.</p>
 
