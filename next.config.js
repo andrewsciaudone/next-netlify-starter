@@ -8,6 +8,7 @@ module.exports = {
   async redirects() {
     return [
       { source: '/contact', destination: '/book', permanent: true },
+      { source: '/tailor-who-comes-to-you-boston', destination: '/custom-suits-that-come-to-you-boston', permanent: true },
       signup('/waitlist'),
 
       home('/portfolio'),
