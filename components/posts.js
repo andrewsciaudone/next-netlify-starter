@@ -20,5 +20,14 @@ export const CUSTOM_SUITS = {
   published: '2026-12-15',
 }
 
+export const TAILOR_COMES_TO_YOU = {
+  path: '/tailor-who-comes-to-you-boston',
+  heading: 'A tailor who comes to you, in Boston',
+  title: 'A Tailor Who Comes to You in Boston | Finest Form',
+  description:
+    'Made-to-measure suits in Boston, fitted at your office, home or club. How the appointment works, what to have ready and what it costs.',
+  published: '2026-12-30',
+}
+
 // Newest first.
-export const POSTS = [CUSTOM_SUITS, CASUAL_SUIT]
+export const POSTS = [TAILOR_COMES_TO_YOU, CUSTOM_SUITS, CASUAL_SUIT]
