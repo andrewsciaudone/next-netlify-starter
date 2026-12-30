@@ -1,6 +1,7 @@
 import PostShell from '@components/PostShell'
 import { CUSTOM_SUITS as POST } from '@components/posts'
 import { PRICING } from '@components/pricing'
+import PostPhoto, { PostPhotoPair } from '@components/PostPhoto'
 
 export default function CustomSuitsBoston() {
   return (
@@ -22,6 +23,12 @@ export default function CustomSuitsBoston() {
         <li><strong>Holland &amp; Sherry:</strong> a Savile Row cloth merchant since 1836.</li>
         <li><strong>Select Italian mills:</strong> an intentional selection of Italian milled cloth.</li>
       </ul>
+      <PostPhoto
+        name="flannel"
+        width={960}
+        height={1280}
+        alt="Close-up of a dark brown wool flannel jacket with peak lapels, patch pockets and a 'Handmade in the USA' label."
+      />
       <p>For a first custom suit, navy or mid grey is the safest choice. Either one goes to work, to a wedding and out to dinner.</p>
 
       <h2>Dressing for a Boston year</h2>
@@ -30,6 +37,12 @@ export default function CustomSuitsBoston() {
 
       <h2>How it's made</h2>
       <p>Your suit is cut and sewn by hand in a New York workroom, with soft horsehair canvassing. The canvas is the layer inside the jacket that gives it shape. A soft one gives the jacket a natural structure that shapes to you with wear.</p>
+      <PostPhoto
+        name="dressform"
+        width={960}
+        height={1383}
+        alt="A navy single-breasted jacket on a dress form, with finished jackets on a rail behind it."
+      />
 
       <h2>What to expect</h2>
       <ul>
@@ -50,6 +63,22 @@ export default function CustomSuitsBoston() {
 
       <h2>For work and for weekends</h2>
       <p>For the office, we keep it clean and quiet. For a suit you can wear casually, we soften the shoulder, choose a cloth with some texture and make it to be worn apart. I wrote more about that in <a href="/can-you-wear-a-suit-casually">Can you wear a suit casually?</a></p>
+      <PostPhotoPair
+        photos={[
+          {
+            name: 'chalkstripe-suit',
+            width: 560,
+            height: 1400,
+            alt: 'A navy chalk-stripe double-breasted suit worn as a suit, with a white shirt and dark boots.',
+          },
+          {
+            name: 'chalkstripe-jeans',
+            width: 560,
+            height: 1400,
+            alt: 'The same chalk-stripe jacket worn open over light-wash jeans, with tassel loafers and a cap.',
+          },
+        ]}
+      />
 
       <h2>Common questions</h2>
       <h3>Is there a Finest Form store in Boston?</h3>
