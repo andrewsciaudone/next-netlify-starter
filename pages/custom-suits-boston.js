@@ -1,6 +1,7 @@
 import PostShell from '@components/PostShell'
 import { CUSTOM_SUITS as POST } from '@components/posts'
 import { PRICING } from '@components/pricing'
+import PostPhoto from '@components/PostPhoto'
 
 export default function CustomSuitsBoston() {
   return (
@@ -22,6 +23,12 @@ export default function CustomSuitsBoston() {
         <li><strong>Holland &amp; Sherry:</strong> a Savile Row cloth merchant since 1836.</li>
         <li><strong>Select Italian mills:</strong> an intentional selection of Italian milled cloth.</li>
       </ul>
+      <PostPhoto
+        name="flannel"
+        width={960}
+        height={1280}
+        alt="Close-up of a dark brown wool flannel jacket with peak lapels, patch pockets and a 'Handmade in the USA' label."
+      />
       <p>For a first custom suit, navy or mid grey is the safest choice. Either one goes to work, to a wedding and out to dinner.</p>
 
       <h2>Dressing for a Boston year</h2>
@@ -30,6 +37,12 @@ export default function CustomSuitsBoston() {
 
       <h2>How it's made</h2>
       <p>Your suit is cut and sewn by hand in a New York workroom, with soft horsehair canvassing. The canvas is the layer inside the jacket that gives it shape. A soft one gives the jacket a natural structure that shapes to you with wear.</p>
+      <PostPhoto
+        name="dressform"
+        width={960}
+        height={1383}
+        alt="A navy single-breasted jacket on a dress form, with finished jackets on a rail behind it."
+      />
 
       <h2>What to expect</h2>
       <ul>
