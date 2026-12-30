@@ -9,6 +9,7 @@ export const CASUAL_SUIT = {
   description:
     'Yes, you can wear a suit casually. A Boston clothier on casual custom suits: linen, cotton and flannel, softer shoulders, what to wear and what it costs.',
   published: '2026-12-15',
+  modified: '2026-12-30',
 }
 
 export const CUSTOM_SUITS = {
@@ -18,6 +19,7 @@ export const CUSTOM_SUITS = {
   description:
     'Custom suits in Boston, made to measure and fitted by private appointment. Cloth, construction, what to expect and prices, with suits from $3,000.',
   published: '2026-12-15',
+  modified: '2026-12-30',
 }
 
 export const SUITS_COME_TO_YOU = {

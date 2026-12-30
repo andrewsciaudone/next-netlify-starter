@@ -20,7 +20,7 @@ export default function CanYouWearASuitCasually() {
             name="flannel"
             width={960}
             height={1280}
-            alt="Close-up of a dark brown wool flannel jacket with peak lapels, patch pockets and a 'Handmade in the USA' label."
+            alt="Close-up of a dark brown wool flannel jacket with notch lapels, patch pockets and a 'Handmade in the USA' label."
           />
           <p>As for color, think earth tones, mid blues and textured greys. A navy pinstripe can go casual too, if the jacket is cut softly enough to stand on its own.</p>
 

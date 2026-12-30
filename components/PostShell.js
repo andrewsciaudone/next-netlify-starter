@@ -14,7 +14,7 @@ export default function PostShell({ post, children }) {
       '@context': 'https://schema.org',
       '@type': 'Article',
       datePublished: post.published,
-      dateModified: post.published,
+      dateModified: post.modified || post.published,
       headline: post.heading,
       description: post.description,
       image: IMAGE,
