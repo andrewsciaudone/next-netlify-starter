@@ -1,5 +1,6 @@
 import PostShell from '@components/PostShell'
 import { CASUAL_SUIT as POST } from '@components/posts'
+import PostPhoto, { PostPhotoPair } from '@components/PostPhoto'
 
 export default function CanYouWearASuitCasually() {
   return (
@@ -15,14 +16,42 @@ export default function CanYouWearASuitCasually() {
             <li><strong>Fresco and high-twist wool:</strong> an open weave that breathes and shrugs off creases. It's a good pick if you want something lighter than worsted but tidier than linen, and it travels well.</li>
             <li><strong>Flannel:</strong> the cold-weather answer. Soft, brushed flannel in mid grey or brown looks as good with a rollneck as it does with a tie.</li>
           </ul>
+          <PostPhoto
+            name="flannel"
+            width={960}
+            height={1280}
+            alt="Close-up of a dark brown wool flannel jacket with peak lapels, patch pockets and a 'Handmade in the USA' label."
+          />
           <p>As for color, think earth tones, mid blues and textured greys. Save the navy pinstripe for the office.</p>
 
           <h2>Soften the construction</h2>
           <p>A formal suit is built to look sharp: padded shoulders, a firm chest, crisp lines. A casual suit should feel lighter. Look for a natural shoulder with little or no padding, a softer chest, a jacket that's half lined or unlined, and patch pockets.</p>
           <p>This is what I mean by relaxed tailoring. The suit still keeps its shape, but it moves with you and doesn't announce itself. If you're having a custom suit made, these are the details to ask about.</p>
+          <PostPhoto
+            name="dressform"
+            width={960}
+            height={1383}
+            alt="A navy single-breasted jacket on a dress form, with finished jackets on a rail behind it."
+          />
 
           <h2>Wear the pieces apart</h2>
           <p>One of the best things about a casual suit is that it's really three outfits. Wear the jacket with jeans or chinos. Wear the trousers with a knit and no jacket at all. Then put them back together when you want the full look.</p>
+          <PostPhotoPair
+            photos={[
+              {
+                name: 'chalkstripe-suit',
+                width: 560,
+                height: 1400,
+                alt: 'A navy chalk-stripe double-breasted suit worn as a suit, with a white shirt and dark boots.',
+              },
+              {
+                name: 'chalkstripe-jeans',
+                width: 560,
+                height: 1400,
+                alt: 'The same chalk-stripe jacket worn open over light-wash jeans, with tassel loafers and a cap.',
+              },
+            ]}
+          />
           <p>This only works if the cloth was made to be worn that way. Linen, cotton and flannel separate well. A shiny business worsted jacket over jeans tends to look like you lost your trousers.</p>
 
           <h2>What to wear with it</h2>
