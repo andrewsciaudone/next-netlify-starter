@@ -22,7 +22,7 @@ export default function CanYouWearASuitCasually() {
             height={1280}
             alt="Close-up of a dark brown wool flannel jacket with peak lapels, patch pockets and a 'Handmade in the USA' label."
           />
-          <p>As for color, think earth tones, mid blues and textured greys. Save the navy pinstripe for the office.</p>
+          <p>As for color, think earth tones, mid blues and textured greys. A navy pinstripe can go casual too, if the jacket is cut softly enough to stand on its own.</p>
 
           <h2>Soften the construction</h2>
           <p>A formal suit is built to look sharp: padded shoulders, a firm chest, crisp lines. A casual suit should feel lighter. Look for a natural shoulder with little or no padding, a softer chest, a jacket that's half lined or unlined, and patch pockets.</p>
@@ -52,7 +52,7 @@ export default function CanYouWearASuitCasually() {
               },
             ]}
           />
-          <p>This only works if the cloth was made to be worn that way. Linen, cotton and flannel separate well. A shiny business worsted jacket over jeans tends to look like you lost your trousers.</p>
+          <p>This only works if the cloth was made to be worn that way. Linen, cotton and flannel separate well. A shiny business worsted is harder: over jeans, it tends to look like you lost your trousers.</p>
 
           <h2>What to wear with it</h2>
           <ul>
